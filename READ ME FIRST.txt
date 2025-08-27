@@ -1,0 +1,14 @@
+FIRST STEPS:
+1. make sure you are logged into your throne account
+2. for this to work you have to have your credit card details already saved to your throne
+
+HOW TO INSTALL:
+1. extract the folder
+2. open Chrome
+3. click on the Puzzle piece in the top right corner, and then manage Extensions
+4. activate Developer mode
+5. load unpacked and upload the folder
+6. go to https://throne.com/2dfdKat and let the Magic happen
+
+ERROR MSG HELP:
+If you run into an error msg at anytime the throne page might need refreshing, also clear your browsers cookies and cache for it to run again.

@@ -1,0 +1,62 @@
+<!-- Save as popup.html in your project folder -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Heart Click Me Popup</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-box" id="popupBox">
+      <div class="popup-countdown" id="popupCountdown">5</div>
+      <div class="popup-comment" id="popupComment">Ready for a sweet surprise?</div>
+      <button class="popup-btn" id="popupBtn">💖 Click Me!</button>
+      <img src="https://img.icons8.com/color/120/like--v3.png" alt="Reward" class="popup-reward" id="popupReward">
+    </div>
+  </div>
+
+  <script>
+    // Countdown logic
+    let countdown = 5;
+    const countdownEl = document.getElementById('popupCountdown');
+    const commentEl = document.getElementById('popupComment');
+    const btnEl = document.getElementById('popupBtn');
+    const boxEl = document.getElementById('popupBox');
+    const rewardEl = document.getElementById('popupReward');
+
+    const comments = [
+      "Almost there!",
+      "Just a few seconds left!",
+      "Get ready for cuteness!",
+      "Here it comes!",
+      "Ready for a sweet surprise?"
+    ];
+
+    function updateCountdown() {
+      countdownEl.textContent = countdown;
+      commentEl.textContent = comments[5 - countdown] || comments[comments.length - 1];
+      commentEl.classList.add('animated');
+      setTimeout(() => commentEl.classList.remove('animated'), 500);
+      if (countdown > 0) {
+        countdown--;
+        setTimeout(updateCountdown, 1000);
+      } else {
+        btnEl.disabled = false;
+        btnEl.textContent = "💖 Click Me!";
+        commentEl.textContent = "Click the heart for your reward!";
+      }
+    }
+
+    btnEl.disabled = true;
+    btnEl.textContent = "Wait...";
+    updateCountdown();
+
+    btnEl.addEventListener('click', () => {
+      boxEl.classList.add('reward-active');
+      rewardEl.style.display = 'block';
+      setTimeout(() => {
+        document.getElementById('popupOverlay').style.display = 'none';
+      }, 2500);
+    });
+  </script>
